@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Telepane Privacy Policy</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; color: #172e35; background: #f7fafb; }
+    body { margin: 0; }
+    main { max-width: 46rem; margin: auto; padding: 3rem 1.5rem 5rem; }
+    header { border-bottom: 1px solid #abc2c4; padding-bottom: 1rem; }
+    h1 { font-size: clamp(2.2rem, 7vw, 3.5rem); letter-spacing: -.04em; line-height: 1.1; margin: 1.5rem 0; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; }
+    p, li { max-width: 70ch; }
+    li { margin-block: .8rem; }
+    a { color: #005d62; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 3px solid #007b80; outline-offset: 4px; }
+    code { overflow-wrap: anywhere; }
+    @media (prefers-color-scheme: dark) { :root { color: #e4f0f0; background: #142329; } header { border-color: #547174; } a { color: #9de0df; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header><a href="./">Telepane support</a></header>
+    <h1>Privacy policy</h1>
+    <p>Effective date: December 20, 2026</p>
+    <p>Telepane connects your iPhone or iPad to a computer you choose. The developer does not operate a server that receives your data. Telepane has no account, analytics, advertising, or third-party tracking software.</p>
+
+    <h2>Data stored on your device</h2>
+    <ul>
+      <li><strong>Saved computers:</strong> Telepane stores names, addresses, user names, optional Wake-on-LAN MAC addresses, and preferences only on this device. iOS complete file protection applies to the saved computer records.</li>
+      <li><strong>Passwords:</strong> Telepane stores saved Screen Sharing passwords in this device's Keychain. It can read them only while the device is unlocked. They do not transfer to other devices.</li>
+      <li><strong>Verified SSH settings:</strong> for a computer that uses Verified SSH, Telepane stores the SSH user name, port, and host-key fingerprint with the saved computer. A device key that Telepane makes stays in this device's Keychain. Telepane keeps an SSH password in memory for one session only. It never converts an SSH profile to a direct VNC connection.</li>
+      <li><strong>Remote Desktop settings:</strong> for a Windows PC, Telepane stores the Windows user name, the optional domain and the port. It also stores the SHA-256 fingerprint of the certificate that you trusted. Telepane stores a saved Windows password in this device's Keychain. A Remote Desktop profile never falls back to VNC, Bonjour, or another connection method.</li>
+      <li><strong>Tailscale discovery:</strong> Telepane stores your tailnet ID, OAuth client ID, and client secret in the Keychain with the same protection as saved passwords. A separate local file contains only device IDs, display names, validated Tailscale addresses, and the date of the last successful refresh. This file has complete file protection. Backups exclude it. Telepane shows the list only while the app is active, unlocked, and has access to protected data and saved computers. The list does not verify a device's identity. Unlink removes the list and the local credentials. Telepane never saves access tokens, raw responses, or unfinished credential forms. It does not refresh the list automatically.</li>
+      <li><strong>App settings:</strong> Telepane stores preferences on this device. Changing between Simple and Advanced mode does not change your privacy choices.</li>
+    </ul>
+    <p>The developer does not receive this data. Deleting the app removes saved computers and settings. You can remove saved passwords and Tailscale credentials in the app.</p>
+
+    <h2>Data sent to your computer</h2>
+    <p>Telepane receives screen images from the connected computer. It sends your keyboard input, pointer input, and the dictated text you choose to type.</p>
+    <p>In Standard VNC, Shared Clipboard is off by default for each computer. If you turn it on, Telepane can automatically exchange clipboard text, including passwords. It can send changed text when you connect or return to the app. Telepane limits automatic sends to 256 KB. Text copied automatically from the computer stays on this device and expires after two minutes.</p>
+    <p>Standard VNC does not encrypt screen data or input. A macOS account sign-in encrypts only the sign-in exchange. On networks you do not control, use a trusted tunnel that reaches the computer. The computer's name or IP address does not prove that Tailscale protects the connection.</p>
+    <p>Saved passwords and Shared Clipboard permission do not transfer to a different recipient, connection method, duplicate profile, or Bonjour fallback.</p>
+    <p>High Performance requires encrypted Apple SRP. It does not fall back to Standard VNC. Curtain Mode, Clipboard Actions, and File Transfers are off by default. Each requires separate permission for this computer. These permissions do not transfer to a different recipient, connection method, or duplicate profile.</p>
+    <p>In High Performance sessions, Telepane sends or copies clipboard text only when you choose Send Clipboard to Mac or Get Clipboard from Mac. Each action can transfer up to 256 KB of text, including passwords. Text you copy from the Mac stays on this device. It does not go to Universal Clipboard.</p>
+    <p>File transfers start only when you drag or drop files. Telepane stores downloads temporarily on this device. When the session ends, it deletes downloads still listed in the session. After an unexpected quit, it deletes those files the next time you connect with File Transfers allowed. Copies you save or share remain unchanged. When input pauses, Telepane cancels transfers in progress.</p>
+    <p>In Standard VNC, Audio and File Transfers are off by default for each computer. Each requires separate permission for this computer. These permissions do not transfer to a different recipient, connection method, or duplicate profile.</p>
+    <p>With Audio on, Telepane receives sound from QEMU and UTM servers and plays it on this device. Telepane does not record or store the sound.</p>
+    <p>With File Transfers on, Telepane asks the server for access only when you open File Transfers. It sends folder paths that you open and files that you upload. It receives folder lists and files that you download. Telepane stores downloads in a temporary folder on this device. When the session ends, it deletes downloads that you did not save. After an unexpected quit, it deletes those folders the next time you download a file. Copies you save or share remain unchanged. Standard VNC does not encrypt these transfers.</p>
+    <p>Remote Desktop encrypts screen data, input, and the sign-in with TLS. Telepane sends the user name and password only after the PC shows the certificate that you trusted. The connection check opens the encrypted connection, reads the certificate, and closes before sign-in. It does not send a user name or password. Remote Desktop sessions do not share the clipboard, sound, files, drives, or printers.</p>
+    <p>If you turn on connection statistics, Telepane calculates them on this device. It does not store or send them.</p>
+
+    <h2>Data sent to third parties</h2>
+    <ul>
+      <li><strong>Tailscale (optional):</strong> Telepane contacts <code>api.tailscale.com</code> only when you select Link or Refresh. It sends the OAuth client ID and secret over HTTPS to request a temporary token. It uses the token to list devices in your tailnet. It does not poll for changes. Tailscale's privacy policy applies to this request.</li>
+      <li><strong>Apple speech recognition (optional):</strong> dictation uses on-device recognition when available. Otherwise, Apple's speech recognition service may receive your audio. Apple's privacy policy applies.</li>
+      <li><strong>Apple App Store:</strong> Apple handles payment for the app before download. Telepane has no in-app purchases and does not ask for payment details.</li>
+    </ul>
+    <h2>Permissions</h2>
+    <ul>
+      <li><strong>Local Network:</strong> Telepane uses Bonjour to find computers on your network. It uses the local network to connect to computers.</li>
+      <li><strong>Microphone and Speech Recognition:</strong> Telepane uses these permissions only for dictation.</li>
+      <li><strong>Face ID:</strong> Telepane checks your identity for App Lock and before Type Password sends a saved password to your computer.</li>
+    </ul>
+    <p>You can change these permissions at any time in the Settings app.</p>
+    <h2>Home Screen and Shortcuts</h2>
+    <p>Home Screen favorites are off by default. If you turn them on, Quick Actions show favorite and recent computer names. Shortcuts can show saved computer names. They use an identifier, not a password.</p>
+    <h2>Children</h2>
+    <p>The developer does not target Telepane at children and does not knowingly collect data from anyone.</p>
+    <h2>Contact and changes</h2>
+    <p>For privacy questions, email <a href="mailto:catalin.fratila@outlook.com">catalin.fratila@outlook.com</a>. If this policy changes, the developer will publish the new version at the same address with a new effective date.</p>
+  </main>
+</body>
+</html>
